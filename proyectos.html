@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--Pagina web PRODHEG-->
+<html lang="es-mx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIED</title>
+    <link rel="icon" href="img/loguito.png" type="image/png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/menu.css">
+</head>
+
+<body>
+    <section class="linea">
+        <a href="index.html" class="logo-link" onclick="scrollToTop()">
+            <img src="img/logo_horizontal.png" alt="PRODHEG" width="200px">
+        </a>
+        <h1 class="titulo">
+            Unidad de Información Estadística y Documental
+        </h1>
+    </section>
+    <!-- Contenedor para el header -->
+    <div id="header-container"></div>
+    <main>
+        <section class="presentacion">
+            <h1 class="titulo">Proyectos</h1>
+            <div class="division"></div>
+            <section class="linea">
+                <section class="miembro">
+                    <h2 class="subtitulo">SUNIED</h2>
+                    <p style="text-align: justify;">
+                        El Software de la Unidad de Información Estadística y Documental es el sistema informático
+                        para la gestión de la información de la Secretaría General.
+                        El cual permite a los usuarios acceder a la información de manera rápida y eficiente, así como generar reportes y estadísticas.
+                        También contiene funcionalidades desarrolladas por la unidad para facilitar el procesamiento de la información,
+                        como lo son los modelos predictivos y de procesamiento de lenguaje natural.
+                    </p>
+                    <img src="img/proyectos/sunied.png" alt="SUNIED" width="500px">
+                    <a class="boton_cv" href="https://sunied.streamlit.app/">
+                        <img src="img/github.png" width="20px"> Ver más
+                    </a>
+                </section>
+                <section class="miembro">
+                    <h2 class="subtitulo">Informe Anual</h2>
+                    <p style="text-align: justify;">
+                        La unidad desarrolla la estadística anual de quejas presentadas ante la procuraduría.
+                        El análisis se lleva a cabo mediante código python para conexión a la base de datos y procesamiento de la información,
+                        así como la generación de gráficas y tablas.
+                    </p>
+                    <img src="img/proyectos/informe_anual.png" alt="Informe Anual" width="500px">
+                    <a class="boton_cv" href="#">
+                        <img src="img/github.png" width="20px"> Ver más
+                    </a>
+                </section>
+            </section>
+        </section>
+    </main>
+    <!-- Contenedor para el footer -->
+    <div id="footer-container"></div>
+
+    <script src="app.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+</body>
+
+</html>

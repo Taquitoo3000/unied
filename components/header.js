@@ -7,14 +7,14 @@ function loadHeader() {
                 <div class="submenu-container" id="estadisticasContainer">
                     <a href="#" class="boton_menu has-submenu" id="estadisticasBtn">Estadísticas</a>
                     <div class="submenu" id="estadisticasSubmenu">
-                        <a href="https://taquitoo3000.pythonanywhere.com/">General</a>
+                        <a href="predicciones.html">Predicciones</a>
                         <a href="subs.html">Subprocuradurías</a>
-                        <a href="censo_trabajo.html">Desglose</a>
+                        <a href="desglose.html">Desglose</a>
                     </div>
                 </div>
-                <a href="predicciones.html" class="boton_menu">Predicciones</a>
+                <a href="proyectos.html" class="boton_menu">Proyectos</a>
                 <a href="http://172.17.2.54:8501" class="boton_menu">SUNIED</a>
-                <a href="miembros.html" class="boton_menu">Miembros</a>
+                <a href="acerca_de.html" class="boton_menu">Acerca de</a>
             </nav>
         </header>
     `;
