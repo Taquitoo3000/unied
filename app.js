@@ -116,3 +116,23 @@ function highlightCurrentPage() {
 
 // Ejecutar después de cargar los componentes
 //setTimeout(highlightCurrentPage, 150);
+
+const botones = document.querySelectorAll('.filtro-btn');
+const proyectos = document.querySelectorAll('.proyecto');
+
+botones.forEach(boton => {
+    boton.addEventListener('click', () => {
+        const filtro = boton.dataset.filtro;
+
+        // Marcar el botón activo
+        botones.forEach(b => b.classList.remove('activo'));
+        boton.classList.add('activo');
+
+        // Mostrar u ocultar proyectos
+        proyectos.forEach(proyecto => {
+            const categorias = proyecto.dataset.categoria.split(' ');
+            const visible = filtro === 'todos' || categorias.includes(filtro);
+            proyecto.classList.toggle('oculto', !visible);
+        });
+    });
+});

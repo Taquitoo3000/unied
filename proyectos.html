@@ -26,8 +26,14 @@
         <section class="presentacion">
             <h1 class="titulo">Proyectos</h1>
             <div class="division"></div>
-            <section class="linea">
-                <section class="miembro">
+            <div class="filtros">
+                <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="software">Desarrollo de Software</button>
+                <button class="filtro-btn" data-filtro="estadistica">Estadística</button>
+                <button class="filtro-btn" data-filtro="modelos">Modelos Matemáticos</button>
+            </div>
+            <section class="linea proyectos-grid">
+                <section class="miembro proyecto" data-categoria="software">
                     <h2 class="subtitulo">SUNIED</h2>
                     <p style="text-align: justify;">
                         El Software de la Unidad de Información Estadística y Documental es el sistema informático
@@ -39,7 +45,7 @@
                     <img src="img/proyectos/sunied.png" alt="SUNIED" width="500px">
                     <a class="boton_cv" href="https://sunied.streamlit.app/">Ver más</a>
                 </section>
-                <section class="miembro">
+                <section class="miembro proyecto" data-categoria="estadistica">
                     <h2 class="subtitulo">Informe Anual</h2>
                     <p style="text-align: justify;">
                         La unidad desarrolla la estadística anual de quejas presentadas ante la procuraduría.
@@ -49,9 +55,7 @@
                     <img src="img/proyectos/informe_anual.png" alt="Informe Anual" width="500px">
                     <a class="boton_cv" href="https://www.derechoshumanosgto.org.mx/contenido-grid?t=45">Ver más</a>
                 </section>
-            </section>
-            <section class="linea">
-                <section class="miembro">
+                <section class="miembro proyecto" data-categoria="estadistica">
                     <h2 class="subtitulo">INEGI</h2>
                     <p style="text-align: justify;">
                         Anualmente la unidad genera un notebook en python para consolidar la información de las quejas, resoluciones y demás areas.
@@ -60,7 +64,7 @@
                     <img src="img/proyectos/inegi.png" alt="INEGI" width="500px">
                     <a class="boton_cv" href="https://www.inegi.org.mx/programas/cndhf/2025/">Ver más</a>
                 </section>
-                <section class="miembro">
+                <section class="miembro proyecto" data-categoria="software">
                     <h2 class="subtitulo">PLAREN</h2>
                     <p style="text-align: justify;">
                         La unidad desarrolló la plataforna de revisión normativa del Consejo para Prevenir y Erradicar la Discriminación en el Estado de Guanajuato.
@@ -69,6 +73,68 @@
                     </p>
                     <img src="img/proyectos/plaren.jpg" alt="PLAREN" width="500px">
                     <a class="boton_cv" href="https://plaren.streamlit.app/">Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="software">
+                    <h2 class="subtitulo">EDUNIED</h2>
+                    <p style="text-align: justify;">
+                        La extensión para la coordinación de educación del software de la unidad permite la gestión de las capacitaciones gestionadas y
+                        el control de la estadística de las mismas.
+                    </p>
+                    <img src="img/proyectos/edunied.png" alt="EDUNIED" width="500px">
+                    <a class="boton_cv" href="https://edunied.streamlit.app/">Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="software">
+                    <h2 class="subtitulo">Reconocimiento Óptico de Caracteres</h2>
+                    <p style="text-align: justify;">
+                        El Reconocimiento Óptico de Caracteres (OCR) es una tecnología que permite convertir imágenes de texto en texto editable.
+                        La unidad desarrolló un sistema de OCR para procesar documentos escaneados y extraer la información de manera automática,
+                        lo que permite agilizar el procesamiento de la información y reducir errores humanos.
+                    </p>
+                    <img src="img/proyectos/ocr.png" alt="OCR" width="500px">
+                    <a class="boton_cv" href="#">Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="estadistica">
+                    <h2 class="subtitulo">Plan Anual de Trabajo</h2>
+                    <p style="text-align: justify;">
+                        El Plan Anual de Trabajo es un documento que contiene los objetivos, metas y actividades que la procuraduría llevará a cabo durante el año.
+                        La unidad desarrolló estadísticas e indicadores para el seguimiento y evaluación de las metas y objetivos del plan.
+                    </p>
+                    <img src="img/proyectos/pat2026.png" alt="PAT2026" width="500px">
+                    <a class="boton_cv" href="files/Informe_estadistico_PAT2026_SG.pdf" download>Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="modelos">
+                    <h2 class="subtitulo">Modelo Estocástico de Carga de Trabajo</h2>
+                    <p style="text-align: justify;">
+                        A partir de la información histórica de quejas, se desarrolló un modelo estocástico para predecir la carga de trabajo de la procuraduría,
+                        con el objetivo de optimizar la asignación de recursos y mejorar la eficiencia en la atención a las quejas.
+                        Se calcularon distribuciones de probabilidad características. Se utilizó la ecuación del proceso de nacimiento y muerte para modelar el comportamiento de las quejas.
+                        Se llevaron a cabo simulaciones montecarlo para intentar reproducir el comportamiento de las quejas y comparar resultados teóricos, numpericos y experimentales.
+                    </p>
+                    <img src="img/proyectos/carga_trabajo.png" alt="Carga de Trabajo" width="500px">
+                    <a class="boton_cv" href="files/carga_trabajo.pdf" download>Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="modelos">
+                    <h2 class="subtitulo">Índice de Lenguaje Claro</h2>
+                    <p style="text-align: justify;">
+                        Como parte del plan anual de trabajo, la unidad desarrolló un índice de lenguaje claro
+                        para evaluar la claridad y comprensión de los documentos emitidos por la procuraduría.
+                        Esto con ayuda de un modelo de procesamiento de lenguaje natural <code>gpt-oss:20b</code>
+                        para analizar el contenido de los documentos y generar un índice de lenguaje claro.
+                        Esto se llevó a cabo en el Hardware de la Unidad ya que cuenta con una GPU RTX 5080 de 12 GB de memoria y 16 núcleos de CPU,
+                        lo que permite procesar grandes volúmenes de información de manera eficiente.
+                        Para posteriormente entrenar un modelo de Gradient Boosting para predecir el índice a partir de un segmento de téxto.
+                    </p>
+                    <img src="img/proyectos/ilc.png" alt="Índice de lenguaje claro" width="500px">
+                    <a class="boton_cv" href="files/Propuesta_lenguaje_claro_PAT2026.pdf" download>Ver más</a>
+                </section>
+                <section class="miembro proyecto" data-categoria="modelos">
+                    <h2 class="subtitulo">Modelo de Tortura</h2>
+                    <p style="text-align: justify;">
+                        La unidad desarrolló un modelo de machine learning basado en gradient boosting para predecir la probabilidad de que una queja sea por tortura,
+                        con el objetivo de identificar patrones y tendencias en los casos de tortura y mejorar la atención a las víctimas.
+                    </p>
+                    <img src="img/proyectos/tortura.png" alt="Tortura" width="500px">
+                    <a class="boton_cv" href="files/modelo_tortura.pdf" download>Ver más</a>
                 </section>
             </section>
         </section>

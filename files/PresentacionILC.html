@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Índice de Lenguaje Claro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE  formal e institucional, claro y sereno: una presentación de trabajo para la Secretaría General
+   IDEA   la hoja de corrección de estilo: el proyecto de resolución con marcas al margen y una calificación
+   PICTURE el simulador vivo: el texto marcado a la izquierda, el medidor del ILC y la ruta a la meta a la derecha
+   COLOUR blanco; morado #52407C domina, lila #9586AF apoya, gris #868686; semáforo para los niveles
+   TYPE   Atkinson Hyperlegible (tipografía diseñada para la legibilidad) en 700 y 400
+   LAYOUT barra morada con pasos; una diapositiva a la vez; simulador en dos columnas, apilado en teléfono */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #15111d);
+      --ink: light-dark(#1c1625, #ece8f3);
+      --mor: #52407C;
+      --mi: light-dark(#52407C, #c3b6e6);
+      --lila: #9586AF;
+      --gris: light-dark(#6f6f6f, #a8a8a8);
+      --panel: light-dark(#f5f2f9, #201a2b);
+      --line: light-dark(#ddd5ea, #382e49);
+      --c1: light-dark(#b2362f, #e0675f);
+      --c2: light-dark(#c9701f, #e79a52);
+      --c3: #9586AF;
+      --c4: light-dark(#52407C, #a593d6)
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.08;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+      margin: 0
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      color: var(--mi)
+    }
+
+    h3 {
+      font-size: 19px
+    }
+
+    p {
+      margin: 0 0 12px;
+      max-width: 68ch
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(24px, 3.5vw, 52px) max(4vw, 16px)
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--mor);
+      background: transparent;
+      color: var(--mi);
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      background: color-mix(in srgb, var(--mor) 10%, transparent)
+    }
+
+    .btn.pri {
+      background: var(--mor);
+      color: #fff
+    }
+
+    .btn:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--lila);
+      outline-offset: 2px
+    }
+
+    .note {
+      font-size: 13.5px;
+      color: var(--gris)
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    th {
+      color: var(--mi);
+      font-weight: 700;
+      border-bottom: 2px solid var(--mor)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    @media(max-width:600px) {
+      table {
+        font-size: 13.5px
+      }
+
+      th,
+      td {
+        padding: 6px 4px
+      }
+
+      .stack thead {
+        display: none
+      }
+
+      .stack tr {
+        display: grid;
+        padding-block: 10px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .stack td {
+        border: 0;
+        padding: 3px 0
+      }
+
+      .stack td::before {
+        content: attr(data-l);
+        display: block;
+        font-weight: 700;
+        color: var(--mi);
+        font-size: 13px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <style>
+    .top {
+      background: var(--mor);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 5
+    }
+
+    .top .in {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px max(4vw, 16px);
+      display: flex;
+      gap: 10px 22px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2
+    }
+
+    .brand span {
+      display: block;
+      font-weight: 400;
+      opacity: .8;
+      font-size: 13px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-left: auto
+    }
+
+    .tabs a {
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: .82
+    }
+
+    .tabs a b {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #fff8;
+      font-size: 12px
+    }
+
+    .tabs a:hover {
+      opacity: 1;
+      background: #ffffff1a
+    }
+
+    .tabs a[aria-current=true] {
+      opacity: 1;
+      background: #fff;
+      color: #52407C
+    }
+
+    .tabs a[aria-current=true] b {
+      border-color: #52407C
+    }
+
+    .slide {
+      display: none
+    }
+
+    .slide.on {
+      display: block
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 6px max(4vw, 16px) 36px
+    }
+  </style>
+  <header class="top">
+    <div class="in">
+      <div class="brand">PRODHEG · Secretaría General<span>Unidad de Información Estadística y Documental</span></div>
+      <nav class="tabs" id="tabs" aria-label="Diapositivas">
+        <a href="#portada"><b>1</b>Portada</a>
+        <a href="#reto"><b>2</b>El reto</a>
+        <a href="#metodo"><b>3</b>Cómo mide</a>
+        <a href="#simulador"><b>4</b>Simulador</a>
+        <a href="#ruta"><b>5</b>Ruta</a>
+      </nav>
+    </div>
+  </header>
+
+  <style>
+    .cover {
+      background: var(--mor);
+      color: #fff
+    }
+
+    .cover .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      min-height: min(78svh, 700px)
+    }
+
+    .cover h1 {
+      font-size: clamp(38px, 5.4vw, 64px);
+      line-height: 1.02
+    }
+
+    .cover .sub {
+      font-size: clamp(18px, 1.9vw, 22px);
+      opacity: .92;
+      margin: 18px 0 22px;
+      max-width: 34ch
+    }
+
+    .cover .meta {
+      font-size: 15px;
+      opacity: .85;
+      border-top: 1px solid #ffffff40;
+      padding-top: 14px;
+      max-width: 46ch
+    }
+
+    .cover .btn {
+      border-color: #fff;
+      color: #fff;
+      margin-top: 20px
+    }
+
+    .cover .btn:hover {
+      background: #ffffff1f
+    }
+
+    .sheets {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center
+    }
+
+    .sheet {
+      background: #fff;
+      color: #1c1625;
+      border-radius: 4px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 1px 0 #0002, 8px 10px 0 #2d2348;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column
+    }
+
+    .sheet .h {
+      font-size: 12px;
+      font-weight: 700;
+      color: #52407C;
+      margin-bottom: 8px;
+      line-height: 1.2
+    }
+
+    .sheet .lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden
+    }
+
+    .sheet .ln {
+      height: 7px;
+      border-radius: 2px
+    }
+
+    .sheet .sc {
+      border-top: 1.5px solid #52407C;
+      padding-top: 8px;
+      margin-top: 8px
+    }
+
+    .sheet .sc b {
+      font-size: clamp(34px, 4.6vw, 54px);
+      line-height: 1;
+      display: block
+    }
+
+    .sheet .sc span {
+      font-size: 13px;
+      color: #555
+    }
+
+    .arrow {
+      font-size: 34px;
+      opacity: .9
+    }
+
+    .cover .tag {
+      grid-column: 1/-1;
+      font-size: 13px;
+      opacity: .75;
+      margin: 4px 0 0
+    }
+
+    @media(max-width:760px) {
+      .cover .wrap {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0
+      }
+    }
+  </style>
+  <section class="slide" id="s-portada">
+    <div class="cover">
+      <div class="wrap">
+        <div>
+          <h1>Índice de Lenguaje Claro para las resoluciones</h1>
+          <p class="sub">Una herramienta que lee el proyecto de resolución, mide qué tan fácil es de entender y señala
+            qué cambiar para llegar a un nivel óptimo.</p>
+          <p class="meta">Línea de acción 2.5.1 del Plan Anual de Trabajo 2026: «Asegurar la legibilidad del lenguaje
+            utilizado en las resoluciones, a fin de que la información se presente de manera directa y fácil de entender
+            para las personas».</p>
+          <a class="btn" href="#simulador" style="display:inline-flex;align-items:center;text-decoration:none">Probar el
+            simulador</a>
+        </div>
+        <div>
+          <div class="sheets" aria-label="Mismo proyecto antes y después de aplicar las áreas de mejora">
+            <div class="sheet">
+              <div class="h">Proyecto original</div>
+              <div class="lines" id="lnA"></div>
+              <div class="sc"><b id="ilcA">–</b><span id="nivA">ILC</span></div>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="sheet">
+              <div class="h">Con las mejoras</div>
+              <div class="lines" id="lnB"></div>
+              <div class="sc"><b id="ilcB">–</b><span id="nivB">ILC</span></div>
+            </div>
+          </div>
+          <p class="tag">Cada franja es un párrafo, coloreado por su claridad. Cifras calculadas en vivo por el
+            simulador con una resolución ficticia de ejemplo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .quote {
+      border-left: 5px solid var(--mor);
+      background: var(--panel);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin: 22px 0
+    }
+
+    .quote p {
+      font-size: clamp(18px, 1.8vw, 21px);
+      margin: 0 0 6px;
+      max-width: none
+    }
+
+    .quote .note {
+      margin: 0
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(20px, 3vw, 44px)
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 26px;
+      counter-reset: f
+    }
+
+    .flow div {
+      padding: 18px 18px 18px 0;
+      border-top: 6px solid var(--lila);
+      position: relative
+    }
+
+    .flow div:nth-child(2) {
+      border-color: #8172a3
+    }
+
+    .flow div:nth-child(3) {
+      border-color: #6b5a92
+    }
+
+    .flow div:nth-child(4) {
+      border-color: var(--mor)
+    }
+
+    .flow div::before {
+      counter-increment: f;
+      content: counter(f);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--mor);
+      color: #fff;
+      font-weight: 700;
+      margin: -20px 0 10px
+    }
+
+    .flow h3 {
+      margin-bottom: 6px
+    }
+
+    .flow p {
+      font-size: 15px;
+      margin: 0
+    }
+
+    @media(max-width:760px) {
+
+      .two,
+      .flow {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .flow div {
+        padding-left: 0
+      }
+    }
+  </style>
+  <section class="slide" id="s-reto">
+    <div class="wrap">
+      <h2>Medir la claridad para poder mejorarla</h2>
+      <div class="quote">
+        <p><b>2.5.1</b> Asegurar la legibilidad del lenguaje utilizado en las resoluciones, a fin de que la información
+          se presente de manera directa y fácil de entender para las personas.</p>
+        <p><b>2.5.2</b> Incorporar ejemplos y casos prácticos que ilustren las resoluciones, facilitando la comprensión
+          en situaciones concretas.</p>
+        <p class="note">Plan Anual de Trabajo 2026, Eje 2 «Protección de derechos humanos», estrategia 2.5, a cargo de
+          la Secretaría General.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Por qué importa</h3>
+          <p>La persona quejosa tiene derecho a entender lo que se resolvió sobre su caso: qué pasó, qué se acreditó y
+            qué debe hacer la autoridad. Una resolución que solo entiende una persona abogada deja fuera, justamente, a
+            quien acudió a la Procuraduría.</p>
+          <p>Hoy no existe una medida que diga si una resolución cumple con la línea 2.5.1. Sin medida no hay línea
+            base, ni meta, ni seguimiento.</p>
+        </div>
+        <div>
+          <h3>Qué proponemos</h3>
+          <p>Una herramienta que reciba el proyecto de resolución antes de la firma, le asigne un <b>Índice de Lenguaje
+              Claro (ILC)</b> de 0 a 100 y le entregue a quien la redacta una lista ordenada de áreas de mejora, con su
+            texto marcado y sugerencias concretas.</p>
+          <p>La herramienta orienta; la decisión sobre la redacción final siempre es de la persona que proyecta la
+            resolución.</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div>
+          <h3>Recibe el proyecto</h3>
+          <p>Se carga el Word o se pega el texto. Se reconocen Sumario, Antecedentes, Consideraciones y Resolutivos.</p>
+        </div>
+        <div>
+          <h3>Valora cada párrafo</h3>
+          <p>Mide frases, palabras, fórmulas jurídicas, citas, voz pasiva y más, y califica su claridad de 1 a 5.</p>
+        </div>
+        <div>
+          <h3>Calcula el ILC</h3>
+          <p>Promedio ponderado por palabras, en escala de 0 a 100, del documento y de cada sección.</p>
+        </div>
+        <div>
+          <h3>Señala qué mejorar</h3>
+          <p>Áreas de mejora ordenadas por cuántos puntos sumarían, párrafos prioritarios y propuestas de redacción.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .layers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 28px
+    }
+
+    .layer {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px
+    }
+
+    .layer .k {
+      font-size: 13px;
+      color: var(--gris);
+      margin-bottom: 4px
+    }
+
+    .layer h3 {
+      margin-bottom: 8px;
+      color: var(--mi)
+    }
+
+    .layer p {
+      font-size: 15px;
+      margin: 0 0 8px
+    }
+
+    .formula {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--mi);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 8px 0 14px;
+      overflow-wrap: anywhere
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0 4px
+    }
+
+    .scale div {
+      padding: 10px 10px 8px;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.25
+    }
+
+    .scale b {
+      display: block;
+      font-size: 17px
+    }
+
+    @media(max-width:820px) {
+      .layers {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media(max-width:520px) {
+      .scale {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+      }
+    }
+  </style>
+  <section class="slide" id="s-metodo">
+    <div class="wrap">
+      <h2>Tres capas, de la regla sencilla al modelo que aprende</h2>
+      <div class="layers">
+        <div class="layer">
+          <div class="k">Capa 1</div>
+          <h3>Reglas de lenguaje claro</h3>
+          <p>En cada párrafo se cuentan los rasgos que las guías de lenguaje claro y de redacción jurídica señalan como
+            obstáculos: frases largas, palabras largas, citas normativas, fórmulas arcaicas, voz pasiva,
+            nominalizaciones, gerundios y cifras duplicadas.</p>
+        </div>
+        <div class="layer">
+          <div class="k">Capa 2</div>
+          <h3>Índice INFLESZ</h3>
+          <p>Fórmula de perspicuidad de Szigriszt-Pazos con la escala de Barrio-Cantalejo: combina sílabas por palabra y
+            palabras por frase. De 55 a 65 se considera lectura normal.</p>
+          <p class="note">206.835 − 62.3 × (sílabas ÷ palabras) − (palabras ÷ frases)</p>
+        </div>
+        <div class="layer">
+          <div class="k">Capa 3</div>
+          <h3>Modelo de aprendizaje automático</h3>
+          <p>Un modelo de IA local (gpt-oss, el de SUNIED) califica una muestra de párrafos con una rúbrica; un modelo
+            Gradient Boosting aprende de esas calificaciones y después califica todos los párrafos en segundos.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Del párrafo a la resolución</h3>
+          <p>Cada párrafo redactado por la PRODHEG recibe una claridad de 1 (muy difícil) a 5 (muy claro). Se excluyen
+            plantillas, pruebas y transcripciones textuales. El índice de la resolución es el promedio ponderado por
+            número de palabras:</p>
+          <div class="formula">ILC = 25 × (claridad promedio − 1)</div>
+          <p>El indicador complementario es el <b>% del texto en lenguaje claro</b>: la proporción de palabras que están
+            en párrafos con claridad de 3 o más.</p>
+          <div class="scale">
+            <div style="background:var(--c1)"><b>0 a 25</b>Muy difícil</div>
+            <div style="background:var(--c2)"><b>25 a 50</b>Difícil</div>
+            <div style="background:#9586AF"><b>50 a 75</b>Claro</div>
+            <div style="background:#52407C"><b>75 a 100</b>Muy claro</div>
+          </div>
+        </div>
+        <div>
+          <h3>Lo que cuenta cada regla</h3>
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Regla</th>
+                  <th>Referencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-l="Regla">Palabras por frase</td>
+                  <td data-l="Referencia">Promedio de 15 a 20; ninguna frase de más de 40 (Plain Language). Corte de 30
+                    como alerta.</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Palabras largas</td>
+                  <td data-l="Referencia">4 sílabas o más; componente de la fórmula INFLESZ.</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Fórmulas y latinismos</td>
+                  <td data-l="Referencia">«toda vez que», «de mérito», «en la especie», «obra en autos»… (Libro de
+                    estilo de la Justicia).</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Citas normativas</td>
+                  <td data-l="Referencia">Artículos, fracciones y tesis encadenados interrumpen la idea principal.</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Voz pasiva</td>
+                  <td data-l="Referencia">Preferir la voz activa: quién hizo qué.</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Nominalizaciones y gerundios</td>
+                  <td data-l="Referencia">Verbos escondidos en sustantivos (-ción, -miento); gerundios impropios.</td>
+                </tr>
+                <tr>
+                  <td data-l="Regla">Cifras duplicadas</td>
+                  <td data-l="Referencia">«29 veintinueve» alarga sin aportar información.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .simhead {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 16px
+    }
+
+    .simhead h2 {
+      max-width: 24ch
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .sim {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(16px, 2.4vw, 32px);
+      align-items: start
+    }
+
+    .pane {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg)
+    }
+
+    .ptabs {
+      display: flex;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ptabs button {
+      flex: 1;
+      min-height: 46px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--gris);
+      border-bottom: 3px solid transparent
+    }
+
+    .ptabs button[aria-selected=true] {
+      color: var(--mi);
+      border-bottom-color: var(--mor)
+    }
+
+    #txt {
+      width: 100%;
+      min-height: 560px;
+      border: 0;
+      padding: 16px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: transparent;
+      resize: vertical;
+      border-radius: 0 0 12px 12px
+    }
+
+    #doc {
+      padding: 6px 18px 18px;
+      max-height: 76vh;
+      overflow-y: auto
+    }
+
+    #doc h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      color: var(--mi);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--mor);
+      padding-bottom: 4px
+    }
+
+    #doc .tit {
+      font-weight: 700;
+      margin: 14px 0 4px
+    }
+
+    .par {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      scroll-margin-top: 120px
+    }
+
+    .par.off {
+      opacity: .55
+    }
+
+    .par.flash {
+      animation: fl 1.6s ease
+    }
+
+    @keyframes fl {
+
+      0%,
+      40% {
+        background: color-mix(in srgb, var(--lila) 35%, transparent)
+      }
+
+      100% {
+        background: transparent
+      }
+    }
+
+    .chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px
+    }
+
+    .chip.na {
+      background: var(--line);
+      color: var(--gris);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.1
+    }
+
+    .ptxt {
+      font-size: 15.5px
+    }
+
+    .ptxt small {
+      display: block;
+      color: var(--gris);
+      font-size: 13px;
+      margin-top: 3px
+    }
+
+    .s.larga {
+      background: color-mix(in srgb, var(--c2) 15%, transparent);
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone
+    }
+
+    .m {
+      border-radius: 2px
+    }
+
+    .m-formula {
+      background: color-mix(in srgb, var(--mor) 22%, transparent);
+      border-bottom: 2px solid var(--mor)
+    }
+
+    .m-cifra {
+      background: color-mix(in srgb, var(--c1) 22%, transparent);
+      border-bottom: 2px solid var(--c1)
+    }
+
+    .m-cita {
+      background: color-mix(in srgb, var(--gris) 25%, transparent)
+    }
+
+    .m-pasiva {
+      text-decoration: underline 2px dotted var(--c2);
+      text-underline-offset: 3px
+    }
+
+    .m-gerundio {
+      text-decoration: underline 2px wavy var(--lila);
+      text-underline-offset: 3px
+    }
+
+    .m-nominal {
+      text-decoration: underline 1.5px dashed var(--gris);
+      text-underline-offset: 3px
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px
+    }
+
+    .legend label {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      cursor: pointer;
+      min-height: 30px
+    }
+
+    .legend input {
+      width: 18px;
+      height: 18px;
+      accent-color: #52407C
+    }
+
+    body.no-larga .s.larga {
+      background: none
+    }
+
+    body.no-formula .m-formula,
+    body.no-cifra .m-cifra,
+    body.no-cita .m-cita {
+      background: none;
+      border: 0
+    }
+
+    body.no-pasiva .m-pasiva,
+    body.no-gerundio .m-gerundio,
+    body.no-nominal .m-nominal {
+      text-decoration: none
+    }
+
+    .privacy {
+      font-size: 13.5px;
+      color: var(--gris);
+      margin: 10px 2px 0
+    }
+
+    @media(max-width:900px) {
+      .sim {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      #txt {
+        min-height: 340px
+      }
+
+      #doc {
+        max-height: none
+      }
+    }
+  </style>
+  <style>
+    .res {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: var(--bg)
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--mi);
+      margin-bottom: 10px
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center
+    }
+
+    .score svg {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+
+    .big {
+      font-size: clamp(52px, 6vw, 72px);
+      font-weight: 700;
+      line-height: .95;
+      font-variant-numeric: tabular-nums
+    }
+
+    .lvl {
+      font-weight: 700;
+      font-size: 18px;
+      margin-top: 4px
+    }
+
+    .gap {
+      font-size: 15px;
+      margin-top: 6px
+    }
+
+    .delta {
+      font-size: 14px;
+      color: var(--gris);
+      margin-top: 4px
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 14.5px;
+      flex-wrap: wrap
+    }
+
+    .meta input {
+      flex: 1;
+      min-width: 120px;
+      accent-color: #52407C;
+      height: 30px
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px
+    }
+
+    .kpis div {
+      border-top: 2px solid var(--line);
+      padding-top: 6px
+    }
+
+    .kpis b {
+      font-size: 24px;
+      display: block;
+      font-variant-numeric: tabular-nums
+    }
+
+    .kpis span {
+      font-size: 13.5px;
+      color: var(--gris);
+      line-height: 1.3;
+      display: block
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr) 40px;
+      gap: 8px;
+      align-items: center;
+      font-size: 14.5px;
+      margin: 6px 0
+    }
+
+    .bar .t {
+      height: 16px;
+      background: var(--panel);
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .bar .t i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 3px
+    }
+
+    .bar .t u {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--ink);
+      opacity: .6
+    }
+
+    .bar .v {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums
+    }
+
+    .area {
+      border-top: 1px solid var(--line)
+    }
+
+    .area summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px 0;
+      list-style: none;
+      align-items: center;
+      min-height: 44px
+    }
+
+    .area summary::-webkit-details-marker {
+      display: none
+    }
+
+    .area summary b {
+      font-size: 15.5px
+    }
+
+    .area summary small {
+      display: block;
+      color: var(--gris);
+      font-size: 13.5px
+    }
+
+    .imp {
+      font-weight: 700;
+      color: #fff;
+      background: var(--mor);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 14px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums
+    }
+
+    .area .body {
+      padding: 0 0 12px;
+      font-size: 15px
+    }
+
+    .area .body p {
+      margin: 0 0 8px
+    }
+
+    .sug {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0
+    }
+
+    .sug span {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 14px
+    }
+
+    .sug span s {
+      color: var(--c1)
+    }
+
+    .path {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 14.5px
+    }
+
+    .path li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 46px;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--line)
+    }
+
+    .path li b {
+      text-align: right;
+      font-variant-numeric: tabular-nums
+    }
+
+    .path li.ok {
+      color: var(--mi);
+      font-weight: 700
+    }
+
+    .worst {
+      border-top: 1px solid var(--line);
+      padding: 10px 0
+    }
+
+    .worst button {
+      background: none;
+      border: 0;
+      color: var(--mi);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 0;
+      text-decoration: underline;
+      min-height: 36px
+    }
+
+    .rew {
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      margin-top: 8px
+    }
+
+    .empty {
+      padding: 28px 18px;
+      color: var(--gris)
+    }
+  </style>
+  <section class="slide" id="s-simulador">
+    <div class="wrap">
+      <div class="simhead">
+        <h2>Simulador: valora un proyecto de resolución</h2>
+        <div class="tools">
+          <button class="btn" id="exA" type="button">Ejemplo: proyecto original</button>
+          <button class="btn" id="exB" type="button">Ejemplo: versión mejorada</button>
+          <label class="btn" for="file" style="display:inline-flex;align-items:center">Subir Word o .txt</label>
+          <input type="file" id="file" accept=".docx,.txt" hidden>
+          <button class="btn pri" id="go" type="button">Analizar</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:-6px">Los dos ejemplos son una resolución ficticia escrita para esta
+        demostración (PQ = persona quejosa; AR1 y AR2 = autoridades responsables). Las citas normativas que contiene no
+        deben tomarse como referencias.</p>
+      <div class="sim">
+        <div>
+          <div class="pane">
+            <div class="ptabs" role="tablist">
+              <button role="tab" id="tRev" aria-selected="true" type="button">Revisión marcada</button>
+              <button role="tab" id="tEd" aria-selected="false" type="button">Editar texto</button>
+            </div>
+            <div id="vRev">
+              <div class="legend" id="legend">
+                <label><input type="checkbox" data-k="larga" checked><span class="s larga">Frase de más de 30
+                    palabras</span></label>
+                <label><input type="checkbox" data-k="formula" checked><span class="m m-formula">Fórmula
+                    jurídica</span></label>
+                <label><input type="checkbox" data-k="cita" checked><span class="m m-cita">Cita normativa</span></label>
+                <label><input type="checkbox" data-k="pasiva" checked><span class="m m-pasiva">Voz pasiva</span></label>
+                <label><input type="checkbox" data-k="gerundio" checked><span
+                    class="m m-gerundio">Gerundio</span></label>
+                <label><input type="checkbox" data-k="nominal"><span class="m m-nominal">Nominalización</span></label>
+                <label><input type="checkbox" data-k="cifra" checked><span class="m m-cifra">Cifra
+                    duplicada</span></label>
+              </div>
+              <div id="doc"></div>
+            </div>
+            <div id="vEd" hidden>
+              <label for="txt" class="note" style="display:block;padding:10px 16px 0">Pega aquí el proyecto. Un párrafo
+                por línea; los encabezados en mayúsculas (SUMARIO, ANTECEDENTES, CONSIDERACIONES, RESOLUTIVOS) marcan
+                las secciones. El análisis se actualiza al escribir.</label>
+              <textarea id="txt" spellcheck="false"></textarea>
+            </div>
+          </div>
+          <p class="privacy">El texto se procesa solo en este navegador: no se guarda ni se envía a ningún servidor. Aun
+            así, para presentaciones usa proyectos con datos personales disociados.</p>
+        </div>
+        <div class="res" id="res"></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .cmp td:first-child {
+      font-weight: 700;
+      color: var(--mi);
+      width: 18%
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px
+    }
+
+    .steps li {
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px
+    }
+
+    .steps b {
+      display: block;
+      color: var(--mi);
+      margin-bottom: 4px;
+      font-size: 16px
+    }
+
+    ul.lim {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15.5px
+    }
+
+    ul.lim li {
+      margin-bottom: 6px
+    }
+
+    @media(max-width:600px) {
+      .steps {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .cmp td:first-child {
+        width: auto
+      }
+    }
+  </style>
+  <section class="slide" id="s-ruta">
+    <div class="wrap">
+      <h2>Del simulador a la herramienta institucional</h2>
+      <p style="margin-top:10px">El simulador muestra la experiencia que tendrá la persona usuaria. La herramienta final
+        conserva esa experiencia, pero calcula la claridad con el modelo entrenado y validado.</p>
+      <div class="scroll" style="margin:18px 0 26px">
+        <table class="cmp stack">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Simulador (hoy)</th>
+              <th>Herramienta (meta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="Aspecto">Claridad del párrafo</td>
+              <td data-l="Simulador">Regla ponderada y transparente a partir de los rasgos de la capa 1 (aproximación).
+              </td>
+              <td data-l="Herramienta">Gradient Boosting entrenado con párrafos calificados por el modelo local y
+                validado con personas.</td>
+            </tr>
+            <tr>
+              <td data-l="Aspecto">Propuestas de redacción</td>
+              <td data-l="Simulador">Sustitución automática de fórmulas y cifras duplicadas.</td>
+              <td data-l="Herramienta">Reescritura en lenguaje claro con gpt-oss local, que conserva hechos, cargos y
+                sentido legal; la revisa quien proyecta.</td>
+            </tr>
+            <tr>
+              <td data-l="Aspecto">Entrada</td>
+              <td data-l="Simulador">Texto pegado o archivo .docx.</td>
+              <td data-l="Herramienta">Integrada a SUNIED al cargar el proyecto, antes de la firma.</td>
+            </tr>
+            <tr>
+              <td data-l="Aspecto">Seguimiento</td>
+              <td data-l="Simulador">Comparación entre dos análisis.</td>
+              <td data-l="Herramienta">Indicador trimestral por subprocuraduría y tipo de resolución.</td>
+            </tr>
+            <tr>
+              <td data-l="Aspecto">Datos</td>
+              <td data-l="Simulador">Procesados en el navegador.</td>
+              <td data-l="Herramienta">Procesados en equipos de la PRODHEG; ninguna resolución sale de la institución.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two">
+        <div>
+          <h3 style="margin-bottom:12px">Pasos para implementarla</h3>
+          <ol class="steps">
+            <li><b>Validar con personas</b>Tres personas especialistas califican los mismos 100 párrafos con
+              la rúbrica, para medir su concordancia con el modelo.</li>
+            <li><b>Fijar el nivel óptimo</b>Acordar la meta de ILC y el umbral de «claro» a partir de la línea base.
+            </li>
+            <li><b>Guía breve de redacción</b>Sumario de 3 a 5 frases cortas, resolutivos en voz activa, citas al final
+              y cifras sin duplicar.</li>
+            <li><b>Integrar y reportar</b>ILC visible en SUNIED antes de la firma y reporte trimestral a la Secretaría
+              General.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Alcances y limitaciones</h3>
+          <ul class="lim">
+            <li>Mide la claridad del lenguaje, no la calidad jurídica ni el sentido de la resolución.</li>
+            <li>Algunas partes exigen lenguaje técnico (la fundamentación); por eso conviene medir por separado el
+              Sumario y los Resolutivos, que es lo primero que lee la persona quejosa.</li>
+            <li>Las calificaciones de la muestra las asigna un modelo de IA; antes de fijar metas oficiales deben
+              validarse con personas.</li>
+            <li>Las cifras del simulador ilustran el funcionamiento; no son resultados del acervo de la PRODHEG.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="foot" aria-label="Avanzar o retroceder">
+    <button class="btn" id="prev" type="button">← Anterior</button>
+    <span class="note" id="pos">1 de 5</span>
+    <button class="btn pri" id="next" type="button">Siguiente →</button>
+  </nav>
+
+  <script>
+    /* ===================== MOTOR (port de metricas.py) ===================== */
+    const Motor = (() => {
+      const W = '[\\p{L}\\p{N}_]', B0 = '(?<![\\p{L}\\p{N}_])', B1 = '(?![\\p{L}\\p{N}_])';
+      const cv = p => p.replace(/^\\b/, B0).replace(/\\b/g, B1).replace(/\\w/g, W);
+      const R = (p, f = 'giu') => new RegExp(cv(p), f);
+      // [patrón, sustitución automática (o null), sugerencia]
+      const F = [
+        [String.raw`\bv\s?i\s?s\s?t\s?o\b`, null, 'omitir o «Después de revisar…»'],
+        [String.raw`\ben la especie\b`, 'en este caso', 'en este caso'],
+        [String.raw`\bde m[ée]rito\b`, null, '«mencionado» o nombrar directamente'],
+        [String.raw`\ba efecto de\b`, 'para', 'para'],
+        [String.raw`\btoda vez que\b`, 'porque', 'porque, ya que'],
+        [String.raw`\ben tal virtud\b`, 'por eso', 'por eso'],
+        [String.raw`\bpor ende\b`, 'por eso', 'por eso'],
+        [String.raw`\bluego entonces\b`, 'por lo tanto', 'por lo tanto'],
+        [String.raw`\bse colige\b`, 'se concluye', 'se concluye'],
+        [String.raw`\bse advierte\b`, 'se observa', 'se observa, se ve'],
+        [String.raw`\bobra en autos\b`, 'consta en el expediente', 'consta en el expediente'],
+        [String.raw`\ben autos\b`, 'en el expediente', 'en el expediente'],
+        [String.raw`\bconcatenad[oa]s?\b`, null, 'en conjunto, relacionadas'],
+        [String.raw`\bfoja\b`, 'hoja', 'hoja, página'],
+        [String.raw`\bpre(?:-)?citad[oa]s?\b`, null, 'mencionado'],
+        [String.raw`\bmismo que\b`, 'que', 'que, el cual'],
+        [String.raw`\bmisma que\b`, 'que', 'que, la cual'],
+        [String.raw`\bmismos que\b`, 'que', 'que, los cuales'],
+        [String.raw`\bmismas que\b`, 'que', 'que, las cuales'],
+        [String.raw`\bel suscrito\b`, null, 'esta Procuraduría, quien firma'],
+        [String.raw`\bla suscrita\b`, null, 'esta Procuraduría, quien firma'],
+        [String.raw`\bsupra\b`, 'arriba', 'arriba'], [String.raw`\binfra\b`, 'abajo', 'abajo'],
+        [String.raw`\bin situ\b`, 'en el lugar', 'en el lugar'], [String.raw`\bsui generis\b`, 'particular', 'particular'],
+        [String.raw`\bad cautelam\b`, 'por precaución', 'por precaución'], [String.raw`\bper se\b`, 'por sí mismo', 'por sí mismo'],
+        [String.raw`\blato sensu\b`, 'en sentido amplio', 'en sentido amplio'], [String.raw`\bstricto sensu\b`, 'en sentido estricto', 'en sentido estricto'],
+        [String.raw`\bcausahabiente\b`, null, 'persona que recibe los derechos de otra'], [String.raw`\binconcuso\b`, 'indiscutible', 'indiscutible'],
+        [String.raw`\bdesahog\w+`, null, 'realizar, presentar, atender'], [String.raw`\bincoad[oa]\b`, null, 'iniciado'],
+        [String.raw`\bde conformidad con\b`, 'conforme a', 'conforme a, según'], [String.raw`\ben t[ée]rminos de\b`, 'según', 'según'],
+        [String.raw`\bacorde a\b`, 'de acuerdo con', 'de acuerdo con'], [String.raw`\bconsistente en\b`, null, 'decir directamente qué es'],
+        [String.raw`\bpor lo que respecta\b`, null, 'sobre, en cuanto a'], [String.raw`\bpor cuanto hace\b`, null, 'sobre, en cuanto a'],
+        [String.raw`\ben la inteligencia de que\b`, 'considerando que', 'considerando que'], [String.raw`\bh[áa]gase\b`, null, 'se hará'],
+        [String.raw`\bnotif[íi]quese\b`, null, 'se notificará'], [String.raw`\bv[ée]ase\b`, 'ver', 'ver'], [String.raw`\bdígase\b`, null, 'se informa'],
+      ];
+      const FX = F.map(([p, r, s]) => ({ rx: R(p, 'iu'), r, s }));
+      const RX = {
+        formula: new RegExp(F.map(f => '(?:' + cv(f[0]) + ')').join('|'), 'giu'),
+        cita: R(String.raw`\b(art[íi]culos?|arts?\.|fracci[oó]n(es)?|p[áa]rrafos?|incisos?|apartados?|tesis|jurisprudencia|registro digital)\b`),
+        pasiva: R(String.raw`\b(fue|fueron|ha sido|han sido|sido|ser|será|serán|es|son|era|eran)\s+(\w+ad[oa]s?|\w+id[oa]s?|\w+ch[oa]s?|\w+ist[oa]s?|\w+ert[oa]s?)\b`),
+        nominal: R(String.raw`\b\w{4,}(ción|ciones|miento|mientos|ncia|ncias)\b`),
+        gerundio: R(String.raw`\b\w{3,}(ando|iendo|yendo)\b`),
+        cifra: R(String.raw`\b\d{1,4}\s+(?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci\w+|veint\w+|treint\w+|cuarent\w+|cincuent\w+|sesent\w+|setent\w+|ochent\w+|novent\w+|cien\w*|mil)\b`),
+      };
+      const PAL = /[a-záéíóúüñ]+/giu;
+      const ABREV = String.raw`(?<!\bart)(?<!\barts)(?<!\bfr)(?<!\bfracc)(?<!\bLic)(?<!\bLicda)(?<!\bDr)(?<!\bDra)(?<!\bC)(?<!\bNo)(?<!\bnúm)(?<!\bp)(?<!\bpp)(?<!\bIng)(?<!\bMtro)(?<!\bMtra)`;
+      const FRASE = new RegExp(ABREV + String.raw`(?<!\b[A-Z])[.;:!?]+(?=\s+[«"“(¿¡]?[A-ZÁÉÍÓÚÑ0-9])|[.!?]+$`, 'g');
+      const VF = new Set('aeoáéó'), VT = new Set('íú'), VO = new Set('aeiouáéíóúü');
+
+      function silabas(w) {
+        let p = w.toLowerCase().replace(/(?<=[qg])u(?=[eiéí])/g, '').replace(/y$/, 'i');
+        let n = 0, prev = null;
+        for (const ch of p) {
+          if (VO.has(ch)) {
+            if (prev === null || !VO.has(prev)) n++;
+            else if ((VF.has(prev) && VF.has(ch)) || VT.has(ch) || VT.has(prev)) n++;
+          }
+          prev = ch;
+        }
+        return Math.max(n, 1);
+      }
+      function frases(t) {
+        const out = []; let last = 0;
+        for (const m of t.matchAll(FRASE)) {
+          const e = m.index + m[0].length;
+          out.push({ s: last, e }); last = e;
+        }
+        if (last < t.length) out.push({ s: last, e: t.length });
+        const ok = out.map(f => ({ ...f, n: (t.slice(f.s, f.e).match(PAL) || []).length })).filter(f => f.n > 0);
+        return ok.length ? ok : [{ s: 0, e: t.length, n: (t.match(PAL) || []).length }];
+      }
+      function marcas(t, k) { return [...t.matchAll(RX[k])].map(m => ({ s: m.index, e: m.index + m[0].length, k, x: m[0] })); }
+      function medir(t) {
+        const pal = t.match(PAL) || [];
+        if (!pal.length) return null;
+        const sil = pal.map(silabas), fr = frases(t), lg = fr.map(f => f.n);
+        const mk = {}; for (const k of Object.keys(RX)) mk[k] = marcas(t, k);
+        return {
+          palabras: pal.length, frases: fr.length, silabas: sil.reduce((a, b) => a + b, 0),
+          pal_largas: sil.filter(s => s >= 4).length, frases_30: lg.filter(l => l > 30).length,
+          max_frase: Math.max(...lg), formulas: mk.formula.length, citas: mk.cita.length, pasivas: mk.pasiva.length,
+          nominal: mk.nominal.length, gerundios: mk.gerundio.length, cifras_dup: mk.cifra.length, fr, mk,
+        };
+      }
+      const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+      function ind(c) {
+        const p = Math.max(c.palabras, 1), f = Math.max(c.frases, 1), k = 100 / p;
+        return {
+          INFLESZ: 206.835 - 62.3 * c.silabas / p - p / f, ppf: p / f, spp: c.silabas / p,
+          f30: 100 * c.frases_30 / f, pl: 100 * c.pal_largas / p, formulas: c.formulas * k, citas: c.citas * k,
+          pasivas: c.pasivas * k, nominal: c.nominal * k, gerundios: c.gerundios * k, cifras: c.cifras_dup * k,
+        };
+      }
+      // Claridad 1-5 del simulador: 1 + 4·e^(−suma de penalizaciones / 2.2) (aproximación transparente al modelo de ML).
+      function penal(m) {
+        const i = ind(m);
+        return {
+          frases: cl((i.ppf - 18) / 12, 0, 1.6) + (m.max_frase > 60 ? .7 : m.max_frase > 40 ? .4 : 0),
+          palabras: cl((i.spp - 2.0) / 0.4, 0, .8),
+          formulas: cl(i.formulas * .35, 0, 1),
+          citas: cl((i.citas - .5) * .25, 0, 1),
+          pasiva: cl(i.pasivas * .2, 0, .5),
+          nominal: cl((i.nominal - 4) * .08, 0, .6),
+          gerundios: cl((i.gerundios - .5) * .2, 0, .4),
+          cifras: cl(i.cifras * .4, 0, .4),
+        };
+      }
+      const claridad = (pn, sin = []) => 1 + 4 * Math.exp(-Object.entries(pn).reduce((a, [k, v]) => a + (sin.includes(k) ? 0 : v), 0) / 2.2);
+
+      const SECC = [
+        [/^SUMARIO/, 'Sumario'], [/^ACR[ÓO]NIMOS|^PROTECCI[ÓO]N DE IDENTIDAD/, 'Plantilla'], [/^ANTECEDENTES/, 'Antecedentes'],
+        [/^PRUEBAS|^EVIDENCIAS|^DOCUMENTALES|^DECLARACIONES|^INSPECCI/, 'Pruebas'],
+        [/^CONSIDERACIONES|^MARCO NORMATIVO|^CASO CONCRETO|^FUNDAMENTACI|^MOTIVACI|^FONDO DEL ASUNTO/, 'Consideraciones'],
+        [/^RESOLUTIVO|^RESUELVE|^R E S U E L V E|^PUNTOS? RESOLUTIVOS?|^RECOMENDACI[ÓO]N(ES)?\.?$|^ACUERDOS? DE NO RECOMENDACI/, 'Resolutivos'],
+      ];
+      const EVAL = ['Sumario', 'Antecedentes', 'Consideraciones', 'Resolutivos'];
+      const esEnc = t => t.length < 80 && t.toUpperCase() === t && /[A-ZÁÉÍÓÚÑ]{4}/.test(t);
+      const seccionDe = t => { const u = t.replace(/^[ .:]+|[ .:]+$/g, ''); for (const [rx, n] of SECC) if (rx.test(u)) return n; return null; };
+
+      function analizar(texto) {
+        const lineas = texto.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+        const items = []; let sec = 'Encabezado', titulo = null, hay = false;
+        lineas.forEach((t, i) => {
+          if (esEnc(t)) {
+            const s = seccionDe(t);
+            if (s) { sec = s; hay = true; items.push({ tipo: 'h', sec: s, t }); return; }
+            if (i === 0 && titulo === null) { titulo = t; items.push({ tipo: 't', t }); return; }
+            items.push({ tipo: 'sub', t }); return;
+          }
+          items.push({ tipo: 'p', sec, t });
+        });
+        if (!hay) items.forEach(it => { if (it.tipo === 'p') it.sec = 'Texto completo'; });
+        const evalSecs = hay ? EVAL : ['Texto completo'];
+        for (const it of items) {
+          if (it.tipo !== 'p') continue;
+          it.m = medir(it.t);
+          it.cita = /^\s*[“"«'‘\[]/.test(it.t) || /\[\s*(?:…|\.\.\.)\s*\]/.test(it.t);
+          it.ev = !!it.m && evalSecs.includes(it.sec) && !it.cita && it.m.palabras >= 8;
+          it.motivo = !it.m ? 'sin texto' : it.cita ? 'transcripción' : !evalSecs.includes(it.sec) ? (it.sec === 'Encabezado' ? 'encabezado' : 'no se evalúa') : it.m.palabras < 8 ? 'muy breve' : '';
+          if (it.ev) { it.pn = penal(it.m); it.c = claridad(it.pn); }
+        }
+        const ev = items.filter(i => i.ev);
+        if (!ev.length) return { items, ev, vacio: true };
+        const tot = {}; for (const k of ['palabras', 'frases', 'silabas', 'pal_largas', 'frases_30', 'formulas', 'citas', 'pasivas', 'nominal', 'gerundios', 'cifras_dup']) tot[k] = ev.reduce((a, i) => a + i.m[k], 0);
+        tot.max_frase = Math.max(...ev.map(i => i.m.max_frase));
+        const ilcDe = (lst, f = i => i.c) => { const w = lst.reduce((a, i) => a + i.m.palabras, 0); return 25 * (lst.reduce((a, i) => a + i.m.palabras * f(i), 0) / w - 1); };
+        const ilc = ilcDe(ev);
+        const claro = 100 * ev.filter(i => i.c >= 3).reduce((a, i) => a + i.m.palabras, 0) / tot.palabras;
+        const secs = evalSecs.map(s => { const l = ev.filter(i => i.sec === s); return { s, n: l.length, ilc: l.length ? ilcDe(l) : null }; }).filter(x => x.n);
+        const CATS = ['frases', 'palabras', 'formulas', 'citas', 'pasiva', 'nominal', 'gerundios', 'cifras'];
+        const impacto = CATS.map(k => ({ k, d: ilcDe(ev, i => claridad(i.pn, [k])) - ilc })).filter(x => x.d >= 0.5).sort((a, b) => b.d - a.d);
+        let acum = []; const ruta = impacto.map(x => { acum = [...acum, x.k]; return { k: x.k, ilc: ilcDe(ev, i => claridad(i.pn, acum)) }; });
+        return { items, ev, tot, ind: ind(tot), ilc, claro, secs, impacto, ruta, hay };
+      }
+      function sustituir(t) {
+        let out = t;
+        for (const f of FX) if (f.r) out = out.replace(new RegExp(f.rx.source, 'giu'), m => (/^[A-ZÁÉÍÓÚÑ]/.test(m) ? f.r[0].toUpperCase() + f.r.slice(1) : f.r));
+        out = out.replace(RX.cifra, m => m.match(/^\d+/)[0]);
+        return out;
+      }
+      const sugerencia = x => { for (const f of FX) if (f.rx.test(x)) return f.s; return ''; };
+      return { analizar, medir, penal, claridad, sustituir, sugerencia, ind };
+    })();
+  </script>
+
+  <script>
+    {
+      const EJ_A = `RECOMENDACIÓN · EXPEDIENTE DE EJEMPLO
+SUMARIO
+Visto para resolver el expediente número 0000/2026-Z, integrado con motivo de la queja interpuesta por PQ, en contra de actos y omisiones atribuidos a AR1 y AR2, elementos de la Dirección de Seguridad Pública del Municipio de Ejemplo, mismos que hace consistir en la detención arbitraria y lesiones de que fue objeto, toda vez que el día 14 catorce de marzo de 2026 dos mil veintiséis, encontrándose en la vía pública, fue abordado por los elementos de mérito, quienes sin mediar orden ni causa alguna procedieron a su aseguramiento, siendo trasladado a los separos municipales, en donde permaneció por un lapso aproximado de 6 seis horas.
+ANTECEDENTES
+En fecha 15 quince de marzo de 2026 dos mil veintiséis, se recibió en esta Procuraduría el escrito de queja signado por PQ, mismo que fue ratificado ante el personal de la Subprocuraduría correspondiente, por lo que se ordenó su radicación y se solicitó a la autoridad señalada como responsable la rendición del informe correspondiente, en términos de lo dispuesto por los artículos aplicables de la Ley para la Protección de los Derechos Humanos en el Estado de Guanajuato.
+Por su parte, la autoridad señalada como responsable, al rendir el informe que le fue solicitado, negó los hechos materia de la queja, argumentando que el aseguramiento del quejoso fue realizado en flagrancia por la comisión de una falta administrativa, sin embargo no fue remitida constancia alguna que acreditara su dicho, obrando en autos únicamente la boleta de ingreso a los separos municipales.
+CONSIDERACIONES
+De las constancias que obran en autos, valoradas en su conjunto y de manera concatenada, de conformidad con los principios de la lógica y la experiencia, se colige que AR1 y AR2 vulneraron el derecho a la libertad personal de PQ, toda vez que de la boleta de ingreso precitada se advierte que el aseguramiento fue realizado sin que obre registro alguno de la falta administrativa supuestamente cometida, por lo que en la especie no se acredita la flagrancia aducida por la autoridad, siendo que dicha omisión fue reconocida por la propia autoridad responsable al no haber remitido el informe policial homologado que en términos de la normativa aplicable debió ser elaborado.
+En tal virtud, por lo que respecta a las lesiones reclamadas, obra en autos el certificado médico de ingreso en el que se hace constar que PQ presentaba excoriaciones en ambas muñecas, mismas que resultan coincidentes con la narrativa del quejoso, por ende, se tiene por acreditada la violación al derecho a la integridad personal, en términos de lo previsto por el artículo 1 y la fracción correspondiente de la normativa aplicable.
+RESOLUTIVOS
+PRIMERO. Esta Procuraduría de los Derechos Humanos del Estado de Guanajuato emite Recomendación a la persona titular de la Presidencia Municipal del Municipio de Ejemplo, a efecto de que se instruya el inicio del procedimiento administrativo correspondiente en contra de AR1 y AR2, respecto de los hechos que les fueron imputados, de conformidad con lo expuesto en el caso concreto de la presente resolución.
+SEGUNDO. Se recomienda que, en un plazo no mayor a 90 noventa días naturales, se brinde capacitación a los elementos de la Dirección de Seguridad Pública en materia de derechos humanos, específicamente respecto de los supuestos de detención en flagrancia, debiendo remitir a esta Procuraduría las constancias que acrediten su cumplimiento.
+Notifíquese a las partes.`;
+      const EJ_B = `RECOMENDACIÓN · EXPEDIENTE DE EJEMPLO
+SUMARIO
+PQ presentó una queja contra AR1 y AR2, policías de la Dirección de Seguridad Pública del Municipio de Ejemplo. Dijo que el 14 de marzo de 2026 lo detuvieron en la calle sin ningún motivo. Lo llevaron a los separos municipales y ahí estuvo unas 6 horas. Esta Procuraduría investigó la queja. Concluyó que la detención fue ilegal y que PQ sufrió lesiones.
+ANTECEDENTES
+El 15 de marzo de 2026, PQ entregó su queja por escrito y la confirmó ante la Subprocuraduría. La Procuraduría abrió el expediente y pidió a la autoridad un informe sobre los hechos.
+La autoridad negó los hechos. Dijo que detuvo a PQ porque cometía una falta administrativa. Sin embargo, no envió ningún documento que lo probara. Solo envió la boleta de ingreso a los separos.
+CONSIDERACIONES
+Revisamos todas las pruebas del expediente. La boleta de ingreso no registra ninguna falta administrativa. La autoridad tampoco envió el informe policial que debía hacer. Por eso, no está probado que PQ cometiera una falta. AR1 y AR2 violaron su derecho a la libertad personal.
+El certificado médico de ingreso muestra que PQ tenía raspaduras en las dos muñecas. Estas lesiones coinciden con lo que PQ nos contó. Por eso, también se violó su derecho a la integridad personal.
+RESOLUTIVOS
+PRIMERO. Recomendamos a la persona titular de la Presidencia Municipal del Municipio de Ejemplo que inicie un procedimiento administrativo contra AR1 y AR2 por estos hechos.
+SEGUNDO. Recomendamos capacitar a los policías de la Dirección de Seguridad Pública sobre cuándo pueden detener a una persona en flagrancia. El plazo es de 90 días naturales. La autoridad debe enviar a esta Procuraduría las pruebas de que cumplió.
+Se notificará esta resolución a las partes.`;
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const f0 = v => Math.round(v).toLocaleString('es-MX');
+      const f1 = v => v.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const nivel = v => v < 25 ? ['Muy difícil', 'var(--c1)'] : v < 50 ? ['Difícil', 'var(--c2)'] : v < 75 ? ['Claro', 'var(--c3)'] : ['Muy claro', 'var(--c4)'];
+      const colC = c => nivel(25 * (c - 1))[1];
+      const infl = v => v < 40 ? 'muy difícil' : v < 55 ? 'algo difícil' : v < 65 ? 'normal' : v < 80 ? 'bastante fácil' : 'muy fácil';
+
+      /* ---------- portada ---------- */
+      function franjas(el, r) {
+        el.innerHTML = r.items.filter(i => i.tipo === 'p').map(i => {
+          const w = Math.min(100, 40 + (i.m ? i.m.palabras : 4) * .55);
+          const c = i.ev ? colC(i.c) : '#d6d0df';
+          const n = Math.max(1, Math.round((i.m ? i.m.palabras : 4) / 28));
+          return Array.from({ length: n }, (_, k) =>
+            `<div class="ln" style="background:${c};width:${k === n - 1 ? w * .7 : w}%"></div>`).join('');
+        }).join('');
+      }
+      const rA = Motor.analizar(EJ_A), rB = Motor.analizar(EJ_B);
+      franjas($('lnA'), rA); franjas($('lnB'), rB);
+      $('ilcA').textContent = f0(rA.ilc); $('nivA').textContent = 'ILC · ' + nivel(rA.ilc)[0];
+      $('ilcB').textContent = f0(rB.ilc); $('nivB').textContent = 'ILC · ' + nivel(rB.ilc)[0];
+      $('ilcA').style.color = nivel(rA.ilc)[1].replace('var(--c3)', '#7a6a99'); $('ilcB').style.color = '#52407C';
+
+      /* ---------- navegación ---------- */
+      const SL = ['portada', 'reto', 'metodo', 'simulador', 'ruta'];
+      let cur = 0;
+      function ir(i, push = true) {
+        cur = Math.max(0, Math.min(SL.length - 1, i));
+        SL.forEach((s, k) => $('s-' + s).classList.toggle('on', k === cur));
+        [...$('tabs').children].forEach((a, k) => a.setAttribute('aria-current', k === cur));
+        $('pos').textContent = `${cur + 1} de ${SL.length}`;
+        $('prev').disabled = cur === 0; $('next').disabled = cur === SL.length - 1;
+        $('prev').style.visibility = cur === 0 ? 'hidden' : ''; $('next').style.visibility = cur === SL.length - 1 ? 'hidden' : '';
+        if (push && location.hash !== '#' + SL[cur]) history.replaceState(null, '', '#' + SL[cur]);
+        window.scrollTo({ top: 0 });
+      }
+      const desdeHash = () => { const i = SL.indexOf(location.hash.slice(1)); ir(i < 0 ? 0 : i, false); };
+      window.addEventListener('hashchange', desdeHash);
+      $('prev').onclick = () => ir(cur - 1); $('next').onclick = () => ir(cur + 1);
+      document.addEventListener('keydown', e => {
+        if (/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1);
+      });
+
+      /* ---------- simulador ---------- */
+      let meta = 65, previo = null, ultimo = null, etiquetaPrev = '', etiqueta = '';
+      const NOM = {
+        frases: 'Frases largas o encadenadas', palabras: 'Palabras largas y poco comunes', formulas: 'Fórmulas jurídicas y latinismos',
+        citas: 'Citas normativas dentro de la idea', pasiva: 'Voz pasiva', nominal: 'Nominalizaciones', gerundios: 'Gerundios', cifras: 'Cifras duplicadas',
+      };
+      const KMARK = { formulas: 'formula', citas: 'cita', pasiva: 'pasiva', nominal: 'nominal', gerundios: 'gerundio', cifras: 'cifra' };
+
+      function resaltar(it) {
+        const t = it.t, m = it.m;
+        if (!m) return esc(t);
+        let mk = Object.values(m.mk).flat().sort((a, b) => a.s - b.s || b.e - a.e);
+        const lim = []; let fin = -1;
+        for (const x of mk) if (x.s >= fin) { lim.push(x); fin = x.e; }
+        return m.fr.map(f => {
+          let h = '', p = f.s;
+          for (const x of lim) {
+            if (x.e <= f.s || x.s >= f.e) continue;
+            const s = Math.max(x.s, f.s), e = Math.min(x.e, f.e);
+            h += esc(t.slice(p, s)) + `<span class="m m-${x.k}" title="${esc(x.k === 'formula' ? 'Sugerencia: ' + Motor.sugerencia(x.x) : x.k)}">${esc(t.slice(s, e))}</span>`; p = e;
+          }
+          h += esc(t.slice(p, f.e));
+          return `<span class="s${f.n > 30 ? ' larga' : ''}"${f.n > 30 ? ` title="${f.n} palabras"` : ''}>${h}</span>`;
+        }).join('') + esc(t.slice(m.fr[m.fr.length - 1].e));
+      }
+
+      function pintarDoc(r) {
+        let n = 0;
+        $('doc').innerHTML = r.items.map(it => {
+          if (it.tipo === 't') return `<div class="tit">${esc(it.t)}</div>`;
+          if (it.tipo === 'h') { const s = r.secs && r.secs.find(x => x.s === it.sec); return `<h4><span>${esc(it.t)}</span>${s ? `<span>ILC ${f0(s.ilc)}</span>` : '<span class="note">no se evalúa</span>'}</h4>`; }
+          if (it.tipo === 'sub') return `<div class="tit">${esc(it.t)}</div>`;
+          const id = 'p' + (n++); it.id = id;
+          const chip = it.ev ? `<div class="chip" style="background:${colC(it.c)}" title="Claridad de 1 a 5">${f1(it.c)}</div>` : `<div class="chip na">${esc(it.motivo)}</div>`;
+          const info = it.ev ? `<small>${it.m.palabras} palabras · ${it.m.frases} ${it.m.frases === 1 ? 'frase' : 'frases'} · frase más larga: ${it.m.max_frase}</small>` : '';
+          return `<div class="par${it.ev ? '' : ' off'}" id="${id}">${chip}<div class="ptxt">${resaltar(it)}${info}</div></div>`;
+        }).join('');
+      }
+
+      function gauge(v) {
+        const cx = 120, cy = 118, r = 96, a = d => Math.PI * (1 - d / 100);
+        const P = d => `${cx + r * Math.cos(a(d))} ${cy - r * Math.sin(a(d))}`;
+        const seg = [[0, 25, 'var(--c1)'], [25, 50, 'var(--c2)'], [50, 75, 'var(--c3)'], [75, 100, 'var(--c4)']]
+          .map(([s, e, c]) => `<path d="M${P(s + .6)} A${r} ${r} 0 0 1 ${P(e - .6)}" stroke="${c}" stroke-width="20" fill="none"/>`).join('');
+        const mt = a(meta), ang = a(Math.max(0, Math.min(100, v)));
+        return `<svg viewBox="0 0 240 132" role="img" aria-label="ILC ${f0(v)} de 100">${seg}
+   <line x1="${cx + 80 * Math.cos(mt)}" y1="${cy - 80 * Math.sin(mt)}" x2="${cx + 112 * Math.cos(mt)}" y2="${cy - 112 * Math.sin(mt)}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 2"/>
+   <line x1="${cx}" y1="${cy}" x2="${cx + 78 * Math.cos(ang)}" y2="${cy - 78 * Math.sin(ang)}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="${cx}" cy="${cy}" r="9" fill="currentColor"/></svg>`;
+      }
+
+      function consejo(k, r) {
+        const t = r.tot, i = r.ind, ej = new Map();
+        if (KMARK[k]) r.ev.forEach(p => p.m.mk[KMARK[k]].forEach(x => { const key = x.x.toLowerCase(); ej.set(key, (ej.get(key) || 0) + 1); }));
+        const top = [...ej.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const chips = top.length ? `<div class="sug">${top.map(([x, n]) => k === 'formulas'
+          ? `<span><s>${esc(x)}</s> → ${esc(Motor.sugerencia(x))}${n > 1 ? ` (${n})` : ''}</span>`
+          : `<span>${esc(x)}${n > 1 ? ` (${n})` : ''}</span>`).join('')}</div>` : '';
+        const T = {
+          frases: `<p>${t.frases_30} de ${t.frases} frases tienen más de 30 palabras; la más larga tiene ${t.max_frase}. Promedio: ${f1(i.ppf)} palabras por frase (referencia: 15 a 20, ninguna de más de 40).</p><p>Divide cada frase larga en ideas separadas, una idea por frase, y empieza por quién hizo qué. Las frases marcadas en naranja en el texto son las candidatas.</p>`,
+          palabras: `<p>${f1(i.pl)} % de las palabras tienen 4 sílabas o más (${f1(i.spp)} sílabas por palabra en promedio).</p><p>Prefiere la palabra de uso común: «detener» en lugar de «realizar el aseguramiento»; «raspaduras» en lugar de «excoriaciones»; «confirmó» en lugar de «ratificó» cuando no cambie el sentido legal.</p>`,
+          formulas: `<p>${t.formulas} fórmulas jurídicas o latinismos (${f1(i.formulas)} por cada 100 palabras). No aportan información a la persona quejosa y alargan la frase.</p>${chips}`,
+          citas: `<p>${t.citas} menciones de artículos, fracciones o tesis (${f1(i.citas)} por cada 100 palabras).</p><p>Explica primero la idea con palabras sencillas y deja la cita al final de la frase, entre paréntesis o en una nota.</p>${chips}`,
+          pasiva: `<p>${t.pasivas} construcciones en voz pasiva. Ocultan quién realizó la acción.</p><p>«fue ratificado por PQ» → «PQ lo confirmó»; «no fue remitida constancia» → «la autoridad no envió ningún documento».</p>${chips}`,
+          nominal: `<p>${t.nominal} sustantivos que esconden un verbo (-ción, -miento, -ncia).</p><p>«procedieron a su aseguramiento» → «lo detuvieron»; «la rendición del informe» → «que rindiera un informe».</p>${chips}`,
+          gerundios: `<p>${t.gerundios} gerundios. Suelen encadenar ideas y volver ambigua la frase.</p><p>«encontrándose en la vía pública» → «cuando estaba en la calle».</p>${chips}`,
+          cifras: `<p>${t.cifras_dup} cifras escritas con número y letra.</p><p>Escribe la cifra una sola vez: «14 catorce de marzo» → «14 de marzo».</p>${chips}`,
+        };
+        return T[k];
+      }
+
+      function pintarRes(r) {
+        if (r.vacio) { $('res').innerHTML = `<div class="card empty">No hay párrafos que evaluar. Pega un proyecto de resolución o carga uno de los ejemplos.</div>`; return; }
+        const [nv, col] = nivel(r.ilc), falta = meta - r.ilc;
+        const rutaHtml = r.ruta.map((x, k) => `<li class="${x.ilc >= meta ? 'ok' : ''}"><span>${k === 0 ? 'Atender' : '+ atender'} ${NOM[x.k].toLowerCase()}</span><b>${f0(x.ilc)}</b></li>`).join('');
+        const alcanza = r.ruta.findIndex(x => x.ilc >= meta);
+        const peores = r.ev.slice().sort((a, b) => a.c - b.c || b.m.palabras - a.m.palabras).slice(0, 3);
+        const w = peores[0], ws = Motor.sustituir(w.t), wm = Motor.medir(ws), wc = wm ? Motor.claridad(Motor.penal(wm)) : w.c;
+        const dprev = previo !== null && ultimo !== null ? `<div class="delta">${esc(etiquetaPrev)}: ${f0(previo)} → ${esc(etiqueta)}: ${f0(r.ilc)} (${r.ilc - previo >= 0 ? '+' : '−'}${f0(Math.abs(r.ilc - previo))} puntos)</div>` : '';
+        $('res').innerHTML = `
+  <div class="card">
+   <div class="score">
+    <div style="color:var(--ink)">${gauge(r.ilc)}</div>
+    <div><div class="note">Índice de Lenguaje Claro</div><div class="big" style="color:${col}">${f0(r.ilc)}</div><div class="lvl" style="color:${col}">${nv}</div>
+     <div class="gap">${falta > 0 ? `Faltan <b>${f0(falta)}</b> puntos para la meta de ${meta}.` : `<b>Alcanza la meta</b> de ${meta}.`}</div>${dprev}</div>
+   </div>
+   <div class="meta"><label for="meta">Nivel óptimo (meta)</label><input type="range" id="meta" min="50" max="90" step="5" value="${meta}"><b>${meta}</b></div>
+  </div>
+  <div class="card"><div class="kpis">
+   <div><b>${f0(r.claro)} %</b><span>del texto en párrafos claros (claridad ≥ 3)</span></div>
+   <div><b>${f0(r.ind.INFLESZ)}</b><span>INFLESZ: ${infl(r.ind.INFLESZ)}</span></div>
+   <div><b>${f1(r.ind.ppf)}</b><span>palabras por frase (referencia 15 a 20)</span></div>
+   <div><b>${r.ev.length}</b><span>párrafos evaluados de ${r.items.filter(i => i.tipo === 'p').length}</span></div>
+  </div></div>
+  ${r.secs.length > 1 ? `<div class="card"><h3>ILC por sección</h3>${r.secs.map(s => `<div class="bar"><span>${s.s}</span><span class="t"><i style="width:${Math.max(2, s.ilc)}%;background:${nivel(s.ilc)[1]}"></i><u style="left:${meta}%"></u></span><span class="v">${f0(s.ilc)}</span></div>`).join('')}<p class="note" style="margin:6px 0 0">La línea vertical marca la meta.</p></div>` : ''}
+  <div class="card"><h3>Áreas de mejora, en orden de impacto</h3>
+   ${r.impacto.length ? r.impacto.map((x, k) => `<details class="area"${k === 0 ? ' open' : ''}><summary><span><b>${NOM[x.k]}</b><small>Atenderla sumaría hasta ${f0(x.d)} puntos al ILC</small></span><span class="imp">+${f0(x.d)}</span></summary><div class="body">${consejo(x.k, r)}</div></details>`).join('')
+            : '<p>No se detectan áreas de mejora relevantes.</p>'}
+   ${r.ruta.length && falta > 0 ? `<h3 style="margin-top:14px">Ruta hacia la meta</h3><ol class="path"><li><span>ILC actual</span><b>${f0(r.ilc)}</b></li>${rutaHtml}</ol><p class="note" style="margin:8px 0 0">${alcanza >= 0 ? `Atendiendo ${alcanza + 1} ${alcanza === 0 ? 'área' : 'áreas'} se alcanza la meta de ${meta}.` : `Aun atendiendo todas las áreas no se llega a ${meta}: conviene reescribir los párrafos prioritarios.`} Estimación del simulador.</p>` : ''}
+  </div>
+  <div class="card"><h3>Párrafos prioritarios</h3>
+   ${peores.map(p => `<div class="worst"><b style="color:${colC(p.c)}">Claridad ${f1(p.c)}</b> · ${p.sec} · ${p.m.palabras} palabras<br><span class="note">${esc(p.t.slice(0, 110))}…</span><br><button type="button" data-ir="${p.id}">Ver en el texto</button></div>`).join('')}
+   <div class="rew"><b>Sustituciones automáticas en el párrafo más difícil</b> (claridad ${f1(w.c)} → ${f1(wc)})<br>${esc(ws)}</div>
+   <p class="note" style="margin:8px 0 0">El simulador solo cambia vocabulario. En la herramienta final, el modelo local propondrá una reescritura completa en lenguaje claro, y siempre la revisará la persona que proyecta.</p>
+  </div>`;
+        $('meta').oninput = e => { meta = +e.target.value; pintarRes(r); };
+        $('res').querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
+          verTab('rev'); const el = $(b.dataset.ir); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+        });
+      }
+
+      function analizar(et) {
+        const r = Motor.analizar($('txt').value);
+        if (!r.vacio) { if (ultimo !== null && et !== etiqueta) { previo = ultimo; etiquetaPrev = etiqueta; } ultimo = r.ilc; etiqueta = et; }
+        pintarDoc(r); pintarRes(r);
+      }
+      function verTab(t) {
+        const rev = t === 'rev';
+        $('tRev').setAttribute('aria-selected', rev); $('tEd').setAttribute('aria-selected', !rev);
+        $('vRev').hidden = !rev; $('vEd').hidden = rev;
+      }
+      $('tRev').onclick = () => { verTab('rev'); analizar(etiqueta || 'Texto'); };
+      $('tEd').onclick = () => verTab('ed');
+      let tm; $('txt').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => analizar('Texto editado'), 450); });
+      $('go').onclick = () => { analizar(etiqueta === 'Texto editado' ? 'Texto editado' : (etiqueta || 'Texto')); verTab('rev'); };
+      $('exA').onclick = () => { $('txt').value = EJ_A; analizar('Original'); verTab('rev'); };
+      $('exB').onclick = () => { $('txt').value = EJ_B; analizar('Mejorada'); verTab('rev'); };
+      $('legend').addEventListener('change', e => document.body.classList.toggle('no-' + e.target.dataset.k, !e.target.checked));
+      document.body.classList.add('no-nominal');
+
+      function cargarMammoth() {
+        return new Promise((ok, no) => {
+          if (window.mammoth) return ok(window.mammoth);
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js';
+          s.onload = () => ok(window.mammoth); s.onerror = () => no(new Error('no se pudo cargar el lector de Word'));
+          document.head.appendChild(s);
+        });
+      }
+      $('file').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        $('res').innerHTML = `<div class="card empty">Leyendo ${esc(f.name)}…</div>`;
+        try {
+          let t;
+          if (/\.txt$/i.test(f.name)) t = await f.text();
+          else { const mm = await cargarMammoth(); t = (await mm.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value; }
+          $('txt').value = t.replace(/\n{2,}/g, '\n'); analizar(f.name); verTab('rev');
+        } catch (err) { $('res').innerHTML = `<div class="card empty">No se pudo leer el archivo: ${esc(err.message)}. Copia y pega el texto en «Editar texto».</div>`; }
+        e.target.value = '';
+      };
+
+      $('txt').value = EJ_A; analizar('Original');
+      desdeHash();
+    }
+  </script>
+</body>
+
+</html>

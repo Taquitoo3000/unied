@@ -5,7 +5,7 @@
 :root {
     --color1: white;
     --color2: rgb(70, 8, 147);
-    --color3: rgb(70, 8, 147);
+    --color3: rgb(135, 45, 196);
     --color4: rgb(105, 59, 160);
     --color5: black;
     --color6: rgb(186, 186, 186);
@@ -82,7 +82,7 @@ main {
     gap: 15px;
 }
 .division {
-    border-top: 5px solid var(--color3);
+    border-top: 5px solid var(--color2);
     margin: 0% 20%;
 }
 .linea {
@@ -146,6 +146,40 @@ main {
 }
 .boton_enlace:hover {
     background-color: var(--color6);
+}
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+.filtro-btn {
+    padding: 10px 20px;
+    border: 2px solid var(--color2); /* tu color principal */
+    background: transparent;
+    color: var(--color2);
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.filtro-btn:hover,
+.filtro-btn.activo {
+    background: var(--color3);
+    color: var(--color1);
+}
+
+.proyectos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.proyecto.oculto {
+    display: none;
 }
 footer {
     background-color: var(--color6);
